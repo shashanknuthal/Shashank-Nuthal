@@ -1,79 +1,85 @@
-# Shashank Nuthal
+![Shashank Nuthal — personal index](assets/signal-index.svg)
 
-`Applied AI / software systems / product engineering`
+[Projects](#project-index) · [Tools](#workbench) · [Activity](#activity)
 
-I build software around real-world signals and workflows, from sensor classification to agency operations.
+## Project index
 
-```text
-$ ls systems/
-  agencyflow-ai      product / workflow
-  ai-driver-safety   computer vision
-  seqsense           time series
-  crowdwatch         video analytics
-```
+<table>
+<tr><td width="50%">
 
-## Systems
+### 🟠 AgencyFlow AI
+**Product engineering**
 
-<details>
-<summary><b>AgencyFlow AI</b> — Product / workflow</summary>
+Content planning, assignments, revisions and approvals.
 
-Agency content assignments, deadlines, revisions and approval records.
+`Next.js` `FastAPI` `PostgreSQL`
 
-`Next.js · FastAPI · PostgreSQL · Redis · Celery`
+<details><summary>Inspect architecture</summary>
 
-Private source · full-stack validation pending.
+Dashboard → API → workflow state → audit history
 
+Private source. Full-stack validation pending.
 </details>
 
-<details>
-<summary><b>AI Driver Safety</b> — Computer vision</summary>
+</td><td width="50%">
 
-Webcam landmarks, temporal features and local attention alerts.
+### 🟢 [AI Driver Safety](https://github.com/shashanknuthal/ai-driver-safety)
+**Computer vision**
 
-`Python · OpenCV · MediaPipe · PyTorch`
+Facial landmarks and attention monitoring.
 
-Independent safety evaluation pending. [Source ↗](https://github.com/shashanknuthal/ai-driver-safety)
+`OpenCV` `MediaPipe` `PyTorch`
 
+<details><summary>Inspect architecture</summary>
+
+Camera → landmarks → risk cues → alerts
+
+Independent safety evaluation pending.
 </details>
 
-<details>
-<summary><b>SeqSense</b> — Time series</summary>
+</td></tr>
+<tr><td>
 
-Five neural architectures for smartphone activity recognition.
+### 🟣 [SeqSense](https://github.com/shashanknuthal/seqsense)
+**Sequence learning**
 
-`PyTorch · Flask · UCI HAR`
+Five neural architectures for activity recognition.
 
-Benchmark reproduction pending. [Source ↗](https://github.com/shashanknuthal/seqsense)
+`PyTorch` `Flask` `UCI HAR`
 
+<details><summary>Inspect architecture</summary>
+
+Sensors → windows → models → activity
+
+Benchmark reproduction pending.
 </details>
 
-<details>
-<summary><b>CrowdWatch</b> — Video analytics</summary>
+</td><td>
 
-Local video sampling, person detection and occupancy trends.
+### 🔵 [CrowdWatch](https://github.com/shashanknuthal/crowdwatch)
+**Video analytics**
 
-`Python · OpenCV · JavaScript`
+Local person detection and occupancy trends.
 
-Real-video evaluation pending. [Source ↗](https://github.com/shashanknuthal/crowdwatch)
+`Python` `OpenCV` `JavaScript`
 
+<details><summary>Inspect architecture</summary>
+
+Video → sampling → detection → dashboard
+
+Real-video evaluation pending.
 </details>
+
+</td></tr></table>
 
 ## Workbench
 
-**ML** · Python / PyTorch / OpenCV / MediaPipe
-
-**Product** · Next.js / FastAPI / PostgreSQL / Redis / JavaScript
-
-**Practice** · Git / reproducible evaluation / regression tests
-
-## Interactive index
-
-[Inspect the HTML, CSS and JavaScript source](docs/index.html) for a searchable, filterable project index. Hosting is not yet configured.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-222222?style=flat-square&logo=nextdotjs&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-B59B00?style=flat-square&logo=javascript&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 ## Activity
 
-[Native GitHub contributions](https://github.com/shashanknuthal)
+[![Contribution streak](https://streak-stats.demolab.com?user=shashanknuthal&theme=dark&hide_border=true)](https://github.com/shashanknuthal)
 
----
+[Native contribution history](https://github.com/shashanknuthal) · [Interactive index source](docs/index.html) (hosting pending)
 
-AI-assisted development. Project validation status is documented above.
+<sub>AI-assisted development. Project-specific evaluation status is documented in the repositories.</sub>
