@@ -2,6 +2,8 @@
 
 I work on applied machine learning and software products, with an emphasis on usable interfaces, local processing, reproducible experiments and clear system boundaries.
 
+**[Interactive portfolio ↗](https://shashanknuthal.github.io/Shashanknuthal/)**
+
 **[01 AgencyFlow](#agencyflow-ai) · [02 Driver Safety](#ai-driver-safety) · [03 SeqSense](#seqsense) · [04 CrowdWatch](#crowdwatch) · [Workbench](#workbench) · [Activity](#activity)**
 
 ## AgencyFlow AI
@@ -38,13 +40,14 @@ The offline server runs independently of the container stack. A revision can be 
 | SQLite | Persistent offline workflow |
 | Node.js / JSON | Separate legacy application |
 | Docker Compose | Local multi-service environment |
+
 ### Testing & development direction
 
 Isolated tests cover workflow transitions, sessions, SQLite constraints, backup checks and simulated monitoring failures. Browser, PostgreSQL and worker integration validation remains pending. The platform does not currently publish content or send live messages.
 
 **Stack:** Next.js · FastAPI · PostgreSQL · Redis · Celery · SQLite · Node.js · Docker
 
-*Private source repository; no public demo linked.*
+**Application access:** Private application; hosted sandbox pending. [Portfolio project overview](https://shashanknuthal.github.io/Shashanknuthal/#agencyflow)
 
 ## AI Driver Safety
 
@@ -81,13 +84,14 @@ The heuristic engine and auxiliary temporal model are distinct inference paths. 
 | SQLite | Local event persistence |
 | Streamlit | Event dashboard |
 | YAML | Camera and risk threshold configuration |
+
 ### Evaluation & privacy
 
 The included BiGRU checkpoint uses generated feature sequences, not validated real-driver data. Participant-independent real-data evaluation, class-wise metrics and latency measurements are needed. Camera frames are processed locally. Lighting, glasses and camera orientation affect results; the system is not certified for driving decisions.
 
 **Stack:** Python · OpenCV · MediaPipe · NumPy · PyTorch · Streamlit · SQLite
 
-**[Explore repository ↗](https://github.com/shashanknuthal/ai-driver-safety)**
+**[Source and webcam setup ↗](https://github.com/shashanknuthal/ai-driver-safety)** · Hosted webcam demo pending.
 
 ## SeqSense
 
@@ -121,6 +125,7 @@ The nine channels comprise body acceleration, body gyroscope and total accelerat
 | Flask | CSV upload and prediction interface |
 | HTML | Browser interface template |
 | UCI HAR | Research dataset with six activity labels |
+
 ### Model comparison & next steps
 
 The repository records previously reported accuracy of 92.37% for CNN, 91.38% for CNN-LSTM, 90.46% for RNN, 90.13% for LSTM and 89.62% for GRU. These figures have not been independently reproduced. Evaluation includes macro-F1, confusion matrices, parameter count and CPU latency. Live phone streaming is not implemented.
@@ -129,7 +134,7 @@ The repository records previously reported accuracy of 92.37% for CNN, 91.38% fo
 
 **Stack:** Python · PyTorch · Flask · NumPy
 
-**[Explore repository ↗](https://github.com/shashanknuthal/seqsense)**
+**[Source and model setup ↗](https://github.com/shashanknuthal/seqsense)** · Hosted inference pending.
 
 ## CrowdWatch
 
@@ -163,13 +168,16 @@ The dashboard has two distinct paths: a deterministic browser simulation and act
 | JavaScript | Dashboard behavior and simulated scenario stream |
 | HTML / CSS | Dashboard structure and presentation |
 | JSON | Analysis response and service status |
+
 ### Evaluation & development direction
 
 The simulated dashboard is separate from uploaded-video analysis. HOG may miss people or generate false detections; the score is not a calibrated probability. Future work includes licensed modern detectors, tracking, calibrated zones and real-video evaluation. It is not a certified safety system.
 
 **Stack:** Python · OpenCV · JavaScript · HTML · CSS
 
-**[Explore repository ↗](https://github.com/shashanknuthal/crowdwatch)**
+**[Open interactive dashboard simulation ↗](https://shashanknuthal.github.io/Shashanknuthal/crowdwatch/) · [Source and local video analysis setup](https://github.com/shashanknuthal/crowdwatch)**
+
+The browser dashboard uses simulated data; real video analysis requires the Python backend.
 
 ## Workbench
 
@@ -190,6 +198,6 @@ The simulated dashboard is separate from uploaded-video analysis. HOG may miss p
 <details>
 <summary>Portfolio implementation</summary>
 
-The illustrations are original code-generated SVG schematics, not application screenshots or live inference. The separate [interactive index source](docs/index.html) is available but not hosted. Development and documentation are AI-assisted.
+The illustrations are original code-generated SVG schematics, not application screenshots or live inference. The separate [interactive index source](docs/index.html) is configured for GitHub Pages; deployment verification pending. Development and documentation are AI-assisted.
 
 </details>
