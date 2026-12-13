@@ -1,134 +1,158 @@
-![Shashank Nuthal — personal index](assets/signal-index.svg)
+![Shashank Nuthal](assets/editorial-header.svg)
 
-<a href="#project-index"><img src="assets/nav-projects.svg" width="135" alt="Projects"></a> <a href="#workbench"><img src="assets/nav-tools.svg" width="135" alt="Workbench"></a> <a href="#activity"><img src="assets/nav-activity.svg" width="135" alt="Activity"></a>
+I work on applied machine learning and software products, with an emphasis on usable interfaces, local processing, reproducible experiments and clear system boundaries.
 
-## Project index
+**[01 AgencyFlow](#agencyflow-ai) · [02 Driver Safety](#ai-driver-safety) · [03 SeqSense](#seqsense) · [04 CrowdWatch](#crowdwatch) · [Workbench](#workbench) · [Activity](#activity)**
 
-### AgencyFlow AI
+## AgencyFlow AI
 
-![AgencyFlow AI](assets/title-workflow.svg)
+![AgencyFlow workflow animation](assets/editorial-agency.svg)
 
-**Product engineering · Private source**
+**Product engineering / agency operations**
 
-Agency teams coordinate content assignments, deadlines, revisions and approval decisions.
+AgencyFlow organizes content work around assignments, deadlines, revisions and recorded approval decisions. The platform and legacy Node application are independent systems with separate storage and schedulers.
 
-![01 / AgencyFlow AI — illustrative technical view](assets/exhibit-workflow.svg)
+**What it does**
+
+- Generates template-based calendar drafts from themes and client guidelines without paid model calls.
+- Tracks production deadlines seven calendar days before publication.
+- Supports revision requests, internal approval and recorded client decisions.
+- Provides activity history and an offline SQLite workflow.
 
 <details>
-<summary><img src="assets/control-workflow.svg" width="148" alt="Inspect architecture"> Architecture</summary>
+<summary><b>Architecture &amp; implementation</b></summary>
 
-Next.js → FastAPI → PostgreSQL; Redis and Celery support scheduled checks.
+Next.js dashboard → FastAPI → PostgreSQL. Redis and Celery support scheduled deadline checks. The offline Python server uses SQLite; the legacy Node application uses local JSON and files. Docker Compose defines the local platform environment.
+
+</details>
+<details>
+<summary><b>Testing &amp; development direction</b></summary>
+
+Isolated tests cover workflow transitions, sessions, SQLite constraints, backup checks and simulated monitoring failures. Browser, PostgreSQL and worker integration validation remains pending. The platform does not currently publish content or send live messages.
 
 </details>
 
-<details>
-<summary>Explore the workflow</summary>
+**Stack:** Next.js · FastAPI · PostgreSQL · Redis · Celery · SQLite · Node.js · Docker
 
-Planning creates template drafts; tasks move through internal review and recorded client decisions. Offline mode uses SQLite. Full-stack integration validation remains pending.
+*Private source repository; no public demo linked.*
+
+## AI Driver Safety
+
+[![Driver attention geometry animation](assets/editorial-driver.svg)](https://github.com/shashanknuthal/ai-driver-safety)
+
+**Computer vision / temporal inference**
+
+Transforms webcam frames into facial geometry and configurable attention cues, with local alerts and an event dashboard.
+
+**What it does**
+
+- Extracts eye aspect ratio, mouth aspect ratio and head pose using facial landmarks.
+- Computes heuristic drowsiness and distraction scores.
+- Runs optional temporal GRU inference as a separate auxiliary prediction.
+- Records events in SQLite and visualizes them in Streamlit.
+
+<details>
+<summary><b>Architecture &amp; implementation</b></summary>
+
+`main.py` captures frames; `features/face_processor.py` extracts geometry; `features/risk_engine.py` applies configurable rules. `models/runtime_model.py` supplies optional temporal inference. Camera settings, thresholds and alert options live in `config.yaml`.
+
+</details>
+<details>
+<summary><b>Evaluation &amp; privacy</b></summary>
+
+The included BiGRU checkpoint uses generated feature sequences, not validated real-driver data. Participant-independent real-data evaluation, class-wise metrics and latency measurements are needed. Camera frames are processed locally. Lighting, glasses and camera orientation affect results; the system is not certified for driving decisions.
 
 </details>
 
-Source is private; no public demo currently linked.
+**Stack:** Python · OpenCV · MediaPipe · NumPy · PyTorch · Streamlit · SQLite
 
----
+**[Explore repository ↗](https://github.com/shashanknuthal/ai-driver-safety)**
 
-### AI Driver Safety
+## SeqSense
 
-![AI Driver Safety](assets/title-landmarks.svg)
+[![Sensor window animation](assets/editorial-seq.svg)](https://github.com/shashanknuthal/seqsense)
 
-**Computer vision · Attention monitoring**
+**Deep learning / human activity recognition**
 
-Extracts facial geometry from webcam frames and produces local attention cues.
+Compares convolutional and recurrent architectures for classifying smartphone inertial sensor windows.
 
-![02 / AI Driver Safety — illustrative technical view](assets/exhibit-landmarks.svg)
+**Dataset &amp; capabilities**
+
+- UCI HAR: 30 volunteers, six activities, nine channels, 128 samples per window at 50 Hz.
+- Original subject-independent split: 7,352 training windows and 2,947 test windows.
+- Five architectures: 1-D CNN, RNN, LSTM, GRU and CNN-LSTM.
+- Flask interface accepts a numeric 128 × 9 CSV window.
 
 <details>
-<summary><img src="assets/control-driver.svg" width="148" alt="Inspect architecture"> Architecture</summary>
+<summary><b>Architecture &amp; reproducibility</b></summary>
 
-OpenCV → MediaPipe → feature extraction → heuristic risk engine / optional temporal model → alerts.
+`prepare_data.py` prepares inertial channels and train-only normalization. `models.py` defines classifiers. `train.py` implements early stopping, learning-rate scheduling, gradient clipping and metric export. `app.py` provides local predictions.
+
+</details>
+<details>
+<summary><b>Model comparison &amp; next steps</b></summary>
+
+The repository records previously reported accuracy of 92.37% for CNN, 91.38% for CNN-LSTM, 90.46% for RNN, 90.13% for LSTM and 89.62% for GRU. These figures have not been independently reproduced. Evaluation includes macro-F1, confusion matrices, parameter count and CPU latency. Live phone streaming is not implemented.
+
+[UCI HAR dataset and attribution](https://archive.ics.uci.edu/dataset/240/human%2Bactivity%2Brecognition%2Busing%2Bsmartphones)
 
 </details>
 
-<details>
-<summary>Explore the inference pipeline</summary>
+**Stack:** Python · PyTorch · Flask · NumPy
 
-Eye and mouth geometry and head pose feed configurable risk cues. The temporal checkpoint uses generated data; independent real-world safety validation is required.
+**[Explore repository ↗](https://github.com/shashanknuthal/seqsense)**
+
+## CrowdWatch
+
+[![Video detection animation](assets/editorial-crowd.svg)](https://github.com/shashanknuthal/crowdwatch)
+
+**Video analytics / local-first monitoring**
+
+Converts sampled video frames into interpretable person-count trends and an illustrative occupancy indicator.
+
+**What it does**
+
+- Provides a simulated monitoring dashboard with density zones and incident feed.
+- Accepts MP4, MOV, AVI, MKV and WebM video uploads.
+- Samples up to 90 frames using OpenCV's HOG person detector.
+- Returns peak and average counts, trends and a heuristic score without cloud services.
+
+<details>
+<summary><b>Architecture &amp; API</b></summary>
+
+`app.py` serves the local HTTP interface; `crowdwatch/analysis.py` contains the detector boundary; JavaScript and CSS implement the dashboard. `GET /api/health` reports service status and `POST /api/analyze` processes video uploads. Temporary uploaded files are removed after processing.
+
+</details>
+<details>
+<summary><b>Evaluation &amp; development direction</b></summary>
+
+The simulated dashboard is separate from uploaded-video analysis. HOG may miss people or generate false detections; the score is not a calibrated probability. Future work includes licensed modern detectors, tracking, calibrated zones and real-video evaluation. It is not a certified safety system.
 
 </details>
 
-<a href="https://github.com/shashanknuthal/ai-driver-safety"><img src="assets/control-driver.svg" width="148" alt="Open ai-driver-safety source"></a> · [Source code](https://github.com/shashanknuthal/ai-driver-safety)
+**Stack:** Python · OpenCV · JavaScript · HTML · CSS
 
----
+**[Explore repository ↗](https://github.com/shashanknuthal/crowdwatch)**
 
-### SeqSense
-
-![SeqSense](assets/title-signals.svg)
-
-**Deep learning · Human activity recognition**
-
-Compares five neural architectures on smartphone inertial sensor windows.
-
-![03 / SeqSense — illustrative technical view](assets/exhibit-signals.svg)
-
-<details>
-<summary><img src="assets/control-seq.svg" width="148" alt="Inspect architecture"> Architecture</summary>
-
-UCI HAR → subject-independent splits → train-only normalization → CNN / RNN / LSTM / GRU / CNN-LSTM → Flask interface.
-
-</details>
-
-<details>
-<summary>Explore the model comparison</summary>
-
-The models classify six activities from 128 × 9 sensor windows. Previously reported benchmarks require independent reproduction.
-
-</details>
-
-<a href="https://github.com/shashanknuthal/seqsense"><img src="assets/control-seq.svg" width="148" alt="Open seqsense source"></a> · [Source code](https://github.com/shashanknuthal/seqsense)
-
----
-
-### CrowdWatch
-
-![CrowdWatch](assets/title-occupancy.svg)
-
-**Video analytics · Local processing**
-
-Samples uploaded videos and estimates occupancy trends using a classical person detector.
-
-![04 / CrowdWatch — illustrative technical view](assets/crowd-motion.svg)
-
-<details>
-<summary><img src="assets/control-crowd.svg" width="148" alt="Inspect architecture"> Architecture</summary>
-
-Video → frame sampling → OpenCV HOG → aggregation → browser dashboard.
-
-</details>
-
-<details>
-<summary>Explore detection and evaluation</summary>
-
-The detector may miss people or produce false detections. Real-video evaluation and calibration remain pending; not a certified safety system.
-
-</details>
-
-<a href="https://github.com/shashanknuthal/crowdwatch"><img src="assets/control-crowd.svg" width="148" alt="Open crowdwatch source"></a> · [Source code](https://github.com/shashanknuthal/crowdwatch)
-
----
 ## Workbench
 
-![Animated technology workbench](assets/motion-workbench.svg)
+![Animated engineering technology index](assets/editorial-tools.svg)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-222222?style=flat-square&logo=nextdotjs&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-B59B00?style=flat-square&logo=javascript&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+**Machine learning:** vision, sequence models, preprocessing, baseline comparison.
+
+**Product engineering:** frontend interfaces, API services, relational persistence, background jobs.
+
+**Engineering practice:** version control, isolated tests, reproducible evaluation, local-first design and documented limitations.
 
 ## Activity
 
-![Animated activity heading](assets/activity-motion.svg)
+[![GitHub contribution streak](https://streak-stats.demolab.com?user=shashanknuthal&theme=transparent&hide_border=true)](https://github.com/shashanknuthal)
 
-[![Contribution streak](https://streak-stats.demolab.com?user=shashanknuthal&theme=dark&hide_border=true)](https://github.com/shashanknuthal)
+[Contribution history](https://github.com/shashanknuthal) · [All repositories](https://github.com/shashanknuthal?tab=repositories)
 
-<a href="https://github.com/shashanknuthal"><img src="assets/history.svg" width="135" alt="Contribution history"></a> <a href="docs/index.html"><img src="assets/index.svg" width="135" alt="Interactive index source code"></a>
+<details>
+<summary>Portfolio implementation</summary>
 
-Interactive index is source code; hosting is not configured.
+The illustrations are original code-generated SVG schematics, not application screenshots or live inference. The separate [interactive index source](docs/index.html) is available but not hosted. Development and documentation are AI-assisted.
 
-<sub>AI-assisted development. Project-specific evaluation status is documented in the repositories.</sub>
+</details>
