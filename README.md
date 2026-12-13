@@ -4,74 +4,109 @@
 
 ## Project index
 
-<table>
-<tr><td width="50%">
+### 01 / AgencyFlow AI
 
-### 🟠 AgencyFlow AI
-**Product engineering**
+**Product engineering · Private source**
 
-Content planning, assignments, revisions and approvals.
+Agency teams coordinate content assignments, deadlines, revisions and approval decisions.
 
-`Next.js` `FastAPI` `PostgreSQL`
+![01 / AgencyFlow AI — illustrative technical view](assets/exhibit-workflow.svg)
 
-<details><summary>Inspect architecture</summary>
+<details>
+<summary><b>Inspect system architecture</b></summary>
 
-Dashboard → API → workflow state → audit history
+Next.js → FastAPI → PostgreSQL; Redis and Celery support scheduled checks.
 
-Private source. Full-stack validation pending.
 </details>
 
-</td><td width="50%">
+<details>
+<summary><b>Explore the workflow</b></summary>
 
-### 🟢 [AI Driver Safety](https://github.com/shashanknuthal/ai-driver-safety)
-**Computer vision**
+Planning creates template drafts; tasks move through internal review and recorded client decisions. Offline mode uses SQLite. Full-stack integration validation remains pending.
 
-Facial landmarks and attention monitoring.
-
-`OpenCV` `MediaPipe` `PyTorch`
-
-<details><summary>Inspect architecture</summary>
-
-Camera → landmarks → risk cues → alerts
-
-Independent safety evaluation pending.
 </details>
 
-</td></tr>
-<tr><td>
+Source is private; no public demo currently linked.
 
-### 🟣 [SeqSense](https://github.com/shashanknuthal/seqsense)
-**Sequence learning**
+---
 
-Five neural architectures for activity recognition.
+### 02 / AI Driver Safety
 
-`PyTorch` `Flask` `UCI HAR`
+**Computer vision · Attention monitoring**
 
-<details><summary>Inspect architecture</summary>
+Extracts facial geometry from webcam frames and produces local attention cues.
 
-Sensors → windows → models → activity
+![02 / AI Driver Safety — illustrative technical view](assets/exhibit-landmarks.svg)
 
-Benchmark reproduction pending.
+<details>
+<summary><b>Inspect system architecture</b></summary>
+
+OpenCV → MediaPipe → feature extraction → heuristic risk engine / optional temporal model → alerts.
+
 </details>
 
-</td><td>
+<details>
+<summary><b>Explore the inference pipeline</b></summary>
 
-### 🔵 [CrowdWatch](https://github.com/shashanknuthal/crowdwatch)
-**Video analytics**
+Eye and mouth geometry and head pose feed configurable risk cues. The temporal checkpoint uses generated data; independent real-world safety validation is required.
 
-Local person detection and occupancy trends.
-
-`Python` `OpenCV` `JavaScript`
-
-<details><summary>Inspect architecture</summary>
-
-Video → sampling → detection → dashboard
-
-Real-video evaluation pending.
 </details>
 
-</td></tr></table>
+[Explore source code ↗](https://github.com/shashanknuthal/ai-driver-safety)
 
+---
+
+### 03 / SeqSense
+
+**Deep learning · Human activity recognition**
+
+Compares five neural architectures on smartphone inertial sensor windows.
+
+![03 / SeqSense — illustrative technical view](assets/exhibit-signals.svg)
+
+<details>
+<summary><b>Inspect system architecture</b></summary>
+
+UCI HAR → subject-independent splits → train-only normalization → CNN / RNN / LSTM / GRU / CNN-LSTM → Flask interface.
+
+</details>
+
+<details>
+<summary><b>Explore the model comparison</b></summary>
+
+The models classify six activities from 128 × 9 sensor windows. Previously reported benchmarks require independent reproduction.
+
+</details>
+
+[Explore source code ↗](https://github.com/shashanknuthal/seqsense)
+
+---
+
+### 04 / CrowdWatch
+
+**Video analytics · Local processing**
+
+Samples uploaded videos and estimates occupancy trends using a classical person detector.
+
+![04 / CrowdWatch — illustrative technical view](assets/exhibit-occupancy.svg)
+
+<details>
+<summary><b>Inspect system architecture</b></summary>
+
+Video → frame sampling → OpenCV HOG → aggregation → browser dashboard.
+
+</details>
+
+<details>
+<summary><b>Explore detection and evaluation</b></summary>
+
+The detector may miss people or produce false detections. Real-video evaluation and calibration remain pending; not a certified safety system.
+
+</details>
+
+[Explore source code ↗](https://github.com/shashanknuthal/crowdwatch)
+
+---
 ## Workbench
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-222222?style=flat-square&logo=nextdotjs&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-B59B00?style=flat-square&logo=javascript&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
