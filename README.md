@@ -1,13 +1,6 @@
-# SHASHANK NUTHAL
+![Shashank Nuthal](assets/hero.svg)
 
-```text
- S / N    APPLIED INTELLIGENCE
-          Perception · Temporal learning · Decision support
-```
-
-> Turning real-world signals into software that can be inspected, evaluated and improved.
-
-[Computer vision](#01--perception) · [Sequence modeling](#02--temporal-learning) · [Video analytics](#03--situational-awareness) · [Engineering approach](#engineering-approach)
+[Projects](#engineering-atlas) · [Engineering approach](#engineering-approach) · [Development direction](#development-direction)
 
 ---
 
@@ -17,7 +10,11 @@ Three applications, connected by a common question: how can software extract use
 
 ### 01 / Perception
 
-**[AI Driver Safety](https://github.com/shashanknuthal/ai-driver-safety)**
+[![AI Driver Safety — open repository](assets/driver.svg)](https://github.com/shashanknuthal/ai-driver-safety)
+
+<details>
+<summary>Explore architecture, stack and validation</summary>
+
 
 ```text
 Camera → Facial landmarks → Temporal features → Risk cues → Local alerts
@@ -29,9 +26,15 @@ Webcam-based attention monitoring with configurable heuristics, optional recurre
 
 **Validation frontier:** The included temporal checkpoint uses generated data. Independent real-world evaluation is required; this is not a certified driving safety system.
 
+</details>
+
 ### 02 / Temporal learning
 
-**[SeqSense](https://github.com/shashanknuthal/seqsense)**
+[![SeqSense — open repository](assets/seqsense.svg)](https://github.com/shashanknuthal/seqsense)
+
+<details>
+<summary>Explore architecture, stack and validation</summary>
+
 
 ```text
 Inertial signals → Sensor windows → Neural models → Activity classification
@@ -43,9 +46,15 @@ A comparative learning pipeline for smartphone sensor data, with five neural arc
 
 **Validation frontier:** Previously reported benchmark results require independent reproduction. Live phone inference is not implemented.
 
+</details>
+
 ### 03 / Situational awareness
 
-**[CrowdWatch](https://github.com/shashanknuthal/crowdwatch)**
+[![CrowdWatch — open repository](assets/crowdwatch.svg)](https://github.com/shashanknuthal/crowdwatch)
+
+<details>
+<summary>Explore architecture, stack and validation</summary>
+
 
 ```text
 Video → Frame sampling → Person detection → Occupancy trends → Dashboard
@@ -56,6 +65,8 @@ Local-first video analytics combining classical person detection with an interac
 **Stack:** Python / OpenCV / JavaScript / HTML / CSS
 
 **Validation frontier:** Detector accuracy and operational thresholds require evaluation. Outputs are not suitable as the sole basis for safety decisions.
+
+</details>
 
 ---
 
