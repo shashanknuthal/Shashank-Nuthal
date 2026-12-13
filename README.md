@@ -1,19 +1,85 @@
-# Hi, I'm Shashank 👋
+# SHASHANK NUTHAL
 
-**Applied AI and machine learning | Computer vision | Sequence modeling**
+```text
+ S / N    APPLIED INTELLIGENCE
+          Perception · Temporal learning · Decision support
+```
 
-I build end-to-end projects and focus on clear documentation, careful evaluation, and explaining where a model's results do and do not apply.
+> Turning real-world signals into software that can be inspected, evaluated and improved.
 
-## Featured projects
+[Computer vision](#01--perception) · [Sequence modeling](#02--temporal-learning) · [Video analytics](#03--situational-awareness) · [Engineering approach](#engineering-approach)
 
-- [**AI Driver Safety**](https://github.com/shashanknuthal/ai-driver-safety) — Webcam-based application for facial feature extraction, heuristic drowsiness/distraction scoring, alerts, and optional temporal-model inference. The included GRU checkpoint is a bootstrap demo trained on generated data, not validated for real-world safety use.
-- [**SeqSense**](https://github.com/shashanknuthal/seqsense) — Human activity recognition from smartphone sensor windows. Compares a 1-D CNN, RNN, LSTM, GRU, and CNN-LSTM, with training scripts and a Flask CSV prediction demo. Reported metrics are being reproduced before they are presented as verified.
+---
 
-## Tools and technologies
+## Engineering atlas
 
-Python · PyTorch · OpenCV · MediaPipe · Flask · Streamlit · scikit-learn · Git
+Three applications, connected by a common question: how can software extract useful information from noisy physical-world signals?
 
-## Currently building
+### 01 / Perception
 
-[**CrowdWatch**](https://github.com/shashanknuthal/crowdwatch) — Local-first crowd occupancy analytics with video processing and a monitoring dashboard. Detection accuracy and operational thresholds require further validation.
+**[AI Driver Safety](https://github.com/shashanknuthal/ai-driver-safety)**
 
+```text
+Camera → Facial landmarks → Temporal features → Risk cues → Local alerts
+```
+
+Webcam-based attention monitoring with configurable heuristics, optional recurrent inference and local event logging.
+
+**Stack:** Python / OpenCV / MediaPipe / PyTorch / SQLite / Streamlit
+
+**Validation frontier:** The included temporal checkpoint uses generated data. Independent real-world evaluation is required; this is not a certified driving safety system.
+
+### 02 / Temporal learning
+
+**[SeqSense](https://github.com/shashanknuthal/seqsense)**
+
+```text
+Inertial signals → Sensor windows → Neural models → Activity classification
+```
+
+A comparative learning pipeline for smartphone sensor data, with five neural architectures and a Flask interface for uploaded CSV windows.
+
+**Stack:** Python / PyTorch / NumPy / scikit-learn / Flask
+
+**Validation frontier:** Previously reported benchmark results require independent reproduction. Live phone inference is not implemented.
+
+### 03 / Situational awareness
+
+**[CrowdWatch](https://github.com/shashanknuthal/crowdwatch)**
+
+```text
+Video → Frame sampling → Person detection → Occupancy trends → Dashboard
+```
+
+Local-first video analytics combining classical person detection with an interactive monitoring interface.
+
+**Stack:** Python / OpenCV / JavaScript / HTML / CSS
+
+**Validation frontier:** Detector accuracy and operational thresholds require evaluation. Outputs are not suitable as the sole basis for safety decisions.
+
+---
+
+## Engineering approach
+
+| Layer | Focus |
+| :--- | :--- |
+| SIGNAL | Understand input quality, provenance and privacy |
+| MODEL | Compare baselines before increasing complexity |
+| SYSTEM | Connect inference to usable interfaces and local services |
+| EVIDENCE | Make evaluation reproducible and limitations explicit |
+
+## Development direction
+
+- Reproducible benchmarks and regression testing
+- Reliable inference pipelines and usable product interfaces
+- Evidence-driven exploration of industrial and environmental ML
+
+## Workbench
+
+`Python` · `PyTorch` · `OpenCV` · `MediaPipe` · `Flask` · `Streamlit` · `JavaScript` · `Git`
+
+---
+
+**[Explore the source repositories ↗](https://github.com/shashanknuthal?tab=repositories)**
+
+Development and documentation include AI-assisted contributions. Project-specific evaluation status is documented in each repository.
