@@ -1,119 +1,79 @@
-<div align="center">
+# Shashank Nuthal
 
-![Shashank Nuthal — Signal Lab](assets/terminal.svg)
+`Applied AI / software systems / product engineering`
 
-**Building intelligent systems from real-world signals.**
+I build software around real-world signals and workflows, from sensor classification to agency operations.
 
-[Systems](#selected-systems) · [Workbench](#workbench) · [Activity](#github-activity)
+```text
+$ ls systems/
+  agencyflow-ai      product / workflow
+  ai-driver-safety   computer vision
+  seqsense           time series
+  crowdwatch         video analytics
+```
 
-</div>
+## Systems
+
+<details>
+<summary><b>AgencyFlow AI</b> — Product / workflow</summary>
+
+Agency content assignments, deadlines, revisions and approval records.
+
+`Next.js · FastAPI · PostgreSQL · Redis · Celery`
+
+Private source · full-stack validation pending.
+
+</details>
+
+<details>
+<summary><b>AI Driver Safety</b> — Computer vision</summary>
+
+Webcam landmarks, temporal features and local attention alerts.
+
+`Python · OpenCV · MediaPipe · PyTorch`
+
+Independent safety evaluation pending. [Source ↗](https://github.com/shashanknuthal/ai-driver-safety)
+
+</details>
+
+<details>
+<summary><b>SeqSense</b> — Time series</summary>
+
+Five neural architectures for smartphone activity recognition.
+
+`PyTorch · Flask · UCI HAR`
+
+Benchmark reproduction pending. [Source ↗](https://github.com/shashanknuthal/seqsense)
+
+</details>
+
+<details>
+<summary><b>CrowdWatch</b> — Video analytics</summary>
+
+Local video sampling, person detection and occupancy trends.
+
+`Python · OpenCV · JavaScript`
+
+Real-video evaluation pending. [Source ↗](https://github.com/shashanknuthal/crowdwatch)
+
+</details>
 
 ## Workbench
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=flat-square&logo=mediapipe&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-333333?style=flat-square&logo=flask&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-B59B00?style=flat-square&logo=javascript&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+**ML** · Python / PyTorch / OpenCV / MediaPipe
 
-## Selected systems
+**Product** · Next.js / FastAPI / PostgreSQL / Redis / JavaScript
 
-| System | What it does |
-| :--- | :--- |
-| [**AI Driver Safety**](https://github.com/shashanknuthal/ai-driver-safety) | Facial landmarks, attention cues and temporal inference |
-| [**SeqSense**](https://github.com/shashanknuthal/seqsense) | Five neural architectures for human activity recognition |
-| [**CrowdWatch**](https://github.com/shashanknuthal/crowdwatch) | Local video analytics and occupancy monitoring |
+**Practice** · Git / reproducible evaluation / regression tests
 
-### 01 / Perception
+## Interactive index
 
-[![AI Driver Safety — open repository](assets/driver.svg)](https://github.com/shashanknuthal/ai-driver-safety)
+[Inspect the HTML, CSS and JavaScript source](docs/index.html) for a searchable, filterable project index. Hosting is not yet configured.
 
-<details>
-<summary>Technical details · expand</summary>
+## Activity
 
-
-```text
-Camera → Facial landmarks → Temporal features → Risk cues → Local alerts
-```
-
-Webcam-based attention monitoring with configurable heuristics, optional recurrent inference and local event logging.
-
-**Stack:** Python / OpenCV / MediaPipe / PyTorch / SQLite / Streamlit
-
-**Validation frontier:** The included temporal checkpoint uses generated data. Independent real-world evaluation is required; this is not a certified driving safety system.
-
-</details>
-
-### 02 / Temporal learning
-
-[![SeqSense — open repository](assets/seqsense.svg)](https://github.com/shashanknuthal/seqsense)
-
-<details>
-<summary>Technical details · expand</summary>
-
-
-```text
-Inertial signals → Sensor windows → Neural models → Activity classification
-```
-
-A comparative learning pipeline for smartphone sensor data, with five neural architectures and a Flask interface for uploaded CSV windows.
-
-**Stack:** Python / PyTorch / NumPy / scikit-learn / Flask
-
-**Validation frontier:** Previously reported benchmark results require independent reproduction. Live phone inference is not implemented.
-
-</details>
-
-### 03 / Situational awareness
-
-[![CrowdWatch — open repository](assets/crowdwatch.svg)](https://github.com/shashanknuthal/crowdwatch)
-
-<details>
-<summary>Technical details · expand</summary>
-
-
-```text
-Video → Frame sampling → Person detection → Occupancy trends → Dashboard
-```
-
-Local-first video analytics combining classical person detection with an interactive monitoring interface.
-
-**Stack:** Python / OpenCV / JavaScript / HTML / CSS
-
-**Validation frontier:** Detector accuracy and operational thresholds require evaluation. Outputs are not suitable as the sole basis for safety decisions.
-
-</details>
+[Native GitHub contributions](https://github.com/shashanknuthal)
 
 ---
 
-
-
-## GitHub activity
-
-<div align="center">
-
-[![GitHub contribution streak](https://streak-stats.demolab.com?user=shashanknuthal&theme=transparent&hide_border=true)](https://github.com/shashanknuthal)
-
-
-</div>
-
-[View native GitHub contribution history](https://github.com/shashanknuthal#year-link-2026)
-
-## Engineering philosophy
-
-**Signal → Model → System → Evidence.** Start with a meaningful problem, compare baselines, build usable interfaces and evaluate the results honestly.
-
-<details>
-<summary>Current development direction</summary>
-
-- Reproducible benchmarks and regression testing
-- Reliable inference pipelines and product interfaces
-- Evidence-driven exploration of industrial and environmental ML
-
-</details>
-
----
-
-<div align="center">
-
-[Explore all repositories ↗](https://github.com/shashanknuthal?tab=repositories)
-
-<sub>AI-assisted development and documentation. Evaluation status is documented in each project. Activity graphics use public GitHub data through third-party services.</sub>
-
-</div>
+AI-assisted development. Project validation status is documented above.
