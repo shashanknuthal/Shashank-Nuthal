@@ -168,6 +168,10 @@ The repository records previously reported accuracy of 92.37% for CNN, 91.38% fo
 
 ## CrowdWatch
 
+[![CrowdWatch interface reconstruction — simulation](assets/crowdwatch-interface-preview.svg)](https://shashanknuthal.github.io/Shashanknuthal/crowdwatch/)
+
+*Interface reconstruction based on the original dashboard HTML; sample data and illustrative trend, not a captured screenshot. Click to open the browser simulation.*
+
 [![Video detection animation](assets/editorial-crowd.svg)](https://github.com/shashanknuthal/crowdwatch)
 
 **Video analytics / local-first monitoring**
