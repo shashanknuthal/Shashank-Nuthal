@@ -19,18 +19,28 @@ AgencyFlow organizes content work around assignments, deadlines, revisions and r
 - Supports revision requests, internal approval and recorded client decisions.
 - Provides activity history and an offline SQLite workflow.
 
-<details>
-<summary><b>Architecture &amp; implementation</b></summary>
+### How it works
+
+![Next.js UI to FastAPI to PostgreSQL to Redis / Celery](assets/pipeline-agency.svg)
 
 Next.js dashboard → FastAPI → PostgreSQL. Redis and Celery support scheduled deadline checks. The offline Python server uses SQLite; the legacy Node application uses local JSON and files. Docker Compose defines the local platform environment.
 
-</details>
-<details>
-<summary><b>Testing &amp; development direction</b></summary>
+The offline server runs independently of the container stack. A revision can be requested with a reason, edited, submitted, approved internally and followed by a recorded client decision. Activity records expose the resulting workflow state.
+
+### Technologies used
+
+| Technology | Role in this project |
+| --- | --- |
+| Next.js | Dashboard and user-facing workflow |
+| FastAPI / Python | API and workflow transitions |
+| PostgreSQL | Relational platform storage |
+| Redis / Celery | Scheduled deadline checks and background jobs |
+| SQLite | Persistent offline workflow |
+| Node.js / JSON | Separate legacy application |
+| Docker Compose | Local multi-service environment |
+### Testing & development direction
 
 Isolated tests cover workflow transitions, sessions, SQLite constraints, backup checks and simulated monitoring failures. Browser, PostgreSQL and worker integration validation remains pending. The platform does not currently publish content or send live messages.
-
-</details>
 
 **Stack:** Next.js · FastAPI · PostgreSQL · Redis · Celery · SQLite · Node.js · Docker
 
@@ -51,18 +61,29 @@ Transforms webcam frames into facial geometry and configurable attention cues, w
 - Runs optional temporal GRU inference as a separate auxiliary prediction.
 - Records events in SQLite and visualizes them in Streamlit.
 
-<details>
-<summary><b>Architecture &amp; implementation</b></summary>
+### How it works
+
+![Webcam to MediaPipe to EAR / MAR to Alerts + log](assets/pipeline-driver.svg)
 
 `main.py` captures frames; `features/face_processor.py` extracts geometry; `features/risk_engine.py` applies configurable rules. `models/runtime_model.py` supplies optional temporal inference. Camera settings, thresholds and alert options live in `config.yaml`.
 
-</details>
-<details>
-<summary><b>Evaluation &amp; privacy</b></summary>
+The heuristic engine and auxiliary temporal model are distinct inference paths. Eye and mouth geometry and head pose feed configurable rules; the temporal model consumes collected feature sequences. Visual and audio alerts are presented locally. The generated-data checkpoint is not evidence of real-driver accuracy.
+
+### Technologies used
+
+| Technology | Role in this project |
+| --- | --- |
+| Python / OpenCV | Camera capture and visual processing |
+| MediaPipe | Facial landmark extraction |
+| NumPy | Numerical feature operations |
+| PyTorch | Optional BiGRU sequence inference |
+| scikit-learn | Feature scaling support |
+| SQLite | Local event persistence |
+| Streamlit | Event dashboard |
+| YAML | Camera and risk threshold configuration |
+### Evaluation & privacy
 
 The included BiGRU checkpoint uses generated feature sequences, not validated real-driver data. Participant-independent real-data evaluation, class-wise metrics and latency measurements are needed. Camera frames are processed locally. Lighting, glasses and camera orientation affect results; the system is not certified for driving decisions.
-
-</details>
 
 **Stack:** Python · OpenCV · MediaPipe · NumPy · PyTorch · Streamlit · SQLite
 
@@ -83,20 +104,28 @@ Compares convolutional and recurrent architectures for classifying smartphone in
 - Five architectures: 1-D CNN, RNN, LSTM, GRU and CNN-LSTM.
 - Flask interface accepts a numeric 128 × 9 CSV window.
 
-<details>
-<summary><b>Architecture &amp; reproducibility</b></summary>
+### How it works
+
+![128 × 9 CSV to Normalize to 5 classifiers to Activity label](assets/pipeline-seq.svg)
 
 `prepare_data.py` prepares inertial channels and train-only normalization. `models.py` defines classifiers. `train.py` implements early stopping, learning-rate scheduling, gradient clipping and metric export. `app.py` provides local predictions.
 
-</details>
-<details>
-<summary><b>Model comparison &amp; next steps</b></summary>
+The nine channels comprise body acceleration, body gyroscope and total acceleration on three axes each. The activity classes are walking, walking upstairs, walking downstairs, sitting, standing and laying. The training split is separated by participant and normalization is fitted only on training data. Checkpoints and metric files are generated locally.
+
+### Technologies used
+
+| Technology | Role in this project |
+| --- | --- |
+| Python / NumPy | Inertial window preparation |
+| PyTorch | CNN, RNN, LSTM, GRU and CNN-LSTM |
+| Flask | CSV upload and prediction interface |
+| HTML | Browser interface template |
+| UCI HAR | Research dataset with six activity labels |
+### Model comparison & next steps
 
 The repository records previously reported accuracy of 92.37% for CNN, 91.38% for CNN-LSTM, 90.46% for RNN, 90.13% for LSTM and 89.62% for GRU. These figures have not been independently reproduced. Evaluation includes macro-F1, confusion matrices, parameter count and CPU latency. Live phone streaming is not implemented.
 
 [UCI HAR dataset and attribution](https://archive.ics.uci.edu/dataset/240/human%2Bactivity%2Brecognition%2Busing%2Bsmartphones)
-
-</details>
 
 **Stack:** Python · PyTorch · Flask · NumPy
 
@@ -117,18 +146,26 @@ Converts sampled video frames into interpretable person-count trends and an illu
 - Samples up to 90 frames using OpenCV's HOG person detector.
 - Returns peak and average counts, trends and a heuristic score without cloud services.
 
-<details>
-<summary><b>Architecture &amp; API</b></summary>
+### How it works
+
+![Video upload to Sample frames to HOG detector to Count trends](assets/pipeline-crowd.svg)
 
 `app.py` serves the local HTTP interface; `crowdwatch/analysis.py` contains the detector boundary; JavaScript and CSS implement the dashboard. `GET /api/health` reports service status and `POST /api/analyze` processes video uploads. Temporary uploaded files are removed after processing.
 
-</details>
-<details>
-<summary><b>Evaluation &amp; development direction</b></summary>
+The dashboard has two distinct paths: a deterministic browser simulation and actual uploaded-video processing. The latter samples up to 90 frames, returns peak and average detections, and removes the temporary upload after analysis. The heuristic score is not a calibrated safety probability.
+
+### Technologies used
+
+| Technology | Role in this project |
+| --- | --- |
+| Python | Local HTTP service and analysis logic |
+| OpenCV | Video decoding and HOG person detection |
+| JavaScript | Dashboard behavior and simulated scenario stream |
+| HTML / CSS | Dashboard structure and presentation |
+| JSON | Analysis response and service status |
+### Evaluation & development direction
 
 The simulated dashboard is separate from uploaded-video analysis. HOG may miss people or generate false detections; the score is not a calibrated probability. Future work includes licensed modern detectors, tracking, calibrated zones and real-video evaluation. It is not a certified safety system.
-
-</details>
 
 **Stack:** Python · OpenCV · JavaScript · HTML · CSS
 
