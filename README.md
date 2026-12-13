@@ -90,7 +90,6 @@ Local-first video analytics combining classical person detection with an interac
 
 [![GitHub contribution streak](https://streak-stats.demolab.com?user=shashanknuthal&theme=transparent&hide_border=true)](https://github.com/shashanknuthal)
 
-[![GitHub activity graph](https://github-readme-activity-graph.vercel.app/graph?username=shashanknuthal&theme=github-compact&hide_border=true)](https://github.com/shashanknuthal)
 
 </div>
 
