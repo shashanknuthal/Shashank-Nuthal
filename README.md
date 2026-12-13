@@ -219,6 +219,15 @@ The simulated dashboard is separate from uploaded-video analysis. HOG may miss p
 
 The browser dashboard uses simulated data; real video analysis requires the Python backend.
 
+## Engineering evidence
+
+- **AgencyFlow:** Existing isolated workflow and persistence tests; private source, hosted sandbox and full-stack validation pending.
+- **Driver Safety:** Separate heuristic and auxiliary model paths; real-driver evaluation and hosted demo pending.
+- **SeqSense:** [CSV input validation](https://github.com/shashanknuthal/seqsense/blob/main/app.py) now checks the optional channel header without discarding missing-data rows. Benchmark reproduction pending.
+- **CrowdWatch:** [Frame sampling and resource cleanup](https://github.com/shashanknuthal/crowdwatch/blob/main/crowdwatch/analysis.py) improved; [unit tests](https://github.com/shashanknuthal/crowdwatch/blob/main/tests/test_analysis.py) added. Test execution and hosted video backend pending.
+
+Source changes are committed; this is not a passing-test or deployment certification.
+
 ## Workbench
 
 ![Animated engineering technology index](assets/editorial-tools.svg)
