@@ -8,6 +8,12 @@ I work on applied machine learning and software products, with an emphasis on us
 
 ## AgencyFlow AI
 
+![AgencyFlow AI interface illustration 1](assets/agencyflow-ai-preview-1.svg)
+
+![AgencyFlow AI interface illustration 2](assets/agencyflow-ai-preview-2.svg)
+
+*Source-based interface illustrations; not captured screenshots.*
+
 ![AgencyFlow workflow animation](assets/editorial-agency.svg)
 
 **Product engineering / agency operations**
@@ -60,6 +66,12 @@ Isolated tests cover workflow transitions, sessions, SQLite constraints, backup 
 **Application access:** Private application; hosted sandbox pending. [Portfolio project overview](https://shashanknuthal.github.io/Shashanknuthal/#agencyflow)
 
 ## AI Driver Safety
+
+![AI Driver Safety interface illustration 1](assets/ai-driver-safety-preview-1.svg)
+
+![AI Driver Safety interface illustration 2](assets/ai-driver-safety-preview-2.svg)
+
+*Source-based interface illustrations; not captured screenshots.*
 
 [![Driver attention geometry animation](assets/editorial-driver.svg)](https://github.com/shashanknuthal/ai-driver-safety)
 
@@ -115,6 +127,12 @@ The included BiGRU checkpoint uses generated feature sequences, not validated re
 
 ## SeqSense
 
+![SeqSense interface illustration 1](assets/seqsense-preview-1.svg)
+
+![SeqSense interface illustration 2](assets/seqsense-preview-2.svg)
+
+*Source-based interface illustrations; not captured screenshots.*
+
 [![Sensor window animation](assets/editorial-seq.svg)](https://github.com/shashanknuthal/seqsense)
 
 **Deep learning / human activity recognition**
@@ -167,6 +185,10 @@ The repository records previously reported accuracy of 92.37% for CNN, 91.38% fo
 **[Source and model setup ↗](https://github.com/shashanknuthal/seqsense)** · Hosted inference pending.
 
 ## CrowdWatch
+
+![CrowdWatch interface illustration 1](assets/crowdwatch-preview-1.svg)
+
+*Source-based interface illustrations; not captured screenshots.*
 
 [![CrowdWatch interface reconstruction — simulation](assets/crowdwatch-interface-preview.svg)](https://shashanknuthal.github.io/Shashanknuthal/crowdwatch/)
 
