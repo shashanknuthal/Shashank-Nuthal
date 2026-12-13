@@ -21,6 +21,16 @@ AgencyFlow organizes content work around assignments, deadlines, revisions and r
 - Supports revision requests, internal approval and recorded client decisions.
 - Provides activity history and an offline SQLite workflow.
 
+### Why this project exists
+
+Creative agencies and content teams often coordinate briefs, deadlines and approvals across spreadsheets and messages. AgencyFlow brings those decisions into a structured workflow.
+
+**Target users:** Agency owners, account managers, content creators and reviewers.
+
+**Example use case:** An account manager prepares a campaign calendar, assigns content to a creator, requests revisions, approves the revised work internally and records the client's decision. The activity history preserves the sequence of decisions.
+
+**Practical value:** Centralized task status, clearer ownership and traceable approvals; time savings have not been measured.
+
 ### How it works
 
 ![Next.js UI to FastAPI to PostgreSQL to Redis / Celery](assets/pipeline-agency.svg)
@@ -63,6 +73,16 @@ Transforms webcam frames into facial geometry and configurable attention cues, w
 - Computes heuristic drowsiness and distraction scores.
 - Runs optional temporal GRU inference as a separate auxiliary prediction.
 - Records events in SQLite and visualizes them in Streamlit.
+
+### Why this project exists
+
+Driver attention can fluctuate during long journeys. This project explores how ordinary webcam footage can be converted into interpretable attention indicators without sending camera frames to a cloud service.
+
+**Target users:** Computer vision researchers and developers exploring driver-monitoring interfaces.
+
+**Example use case:** In a stationary, controlled demonstration, a participant changes eye closure, mouth opening or head orientation. The application extracts facial geometry, updates heuristic cues, issues configured alerts and logs events for later inspection.
+
+**Practical value:** An inspectable local pipeline for studying attention cues; not a validated accident-prevention system.
 
 ### How it works
 
@@ -108,6 +128,16 @@ Compares convolutional and recurrent architectures for classifying smartphone in
 - Five architectures: 1-D CNN, RNN, LSTM, GRU and CNN-LSTM.
 - Flask interface accepts a numeric 128 × 9 CSV window.
 
+### Why this project exists
+
+Wearable and smartphone sensors produce continuous motion signals that are difficult to interpret directly. SeqSense explores how sequence models convert fixed windows into activity labels.
+
+**Target users:** Machine learning researchers, wearable application developers and activity-recognition practitioners.
+
+**Example use case:** A researcher prepares a 128 × 9 inertial window, uploads it to the Flask interface after training a model, and receives an activity prediction. The training pipeline allows comparison of convolutional and recurrent models on held-out participants.
+
+**Practical value:** A reproducible framework for comparing model trade-offs; transfer to new devices and populations requires evaluation.
+
 ### How it works
 
 ![128 × 9 CSV to Normalize to 5 classifiers to Activity label](assets/pipeline-seq.svg)
@@ -150,6 +180,16 @@ Converts sampled video frames into interpretable person-count trends and an illu
 - Accepts MP4, MOV, AVI, MKV and WebM video uploads.
 - Samples up to 90 frames using OpenCV's HOG person detector.
 - Returns peak and average counts, trends and a heuristic score without cloud services.
+
+### Why this project exists
+
+Event operators need interpretable occupancy information, but manually reviewing video can be labor intensive. CrowdWatch explores local video sampling and a dashboard for summarizing estimated detections.
+
+**Target users:** Venue operations teams and video analytics developers exploring monitoring interfaces.
+
+**Example use case:** An operator explores the simulated venue dashboard or runs the local backend on a consented video clip. The system samples frames, estimates person counts and summarizes peak, average and trend values for human review.
+
+**Practical value:** A local, inspectable baseline for occupancy analysis; not a calibrated emergency or safety decision system.
 
 ### How it works
 
